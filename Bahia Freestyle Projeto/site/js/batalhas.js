@@ -1,0 +1,5 @@
+function show(d){$('list').innerHTML=B.filter(x=>d===-1||(d===7?!x.d.length:x.d.includes(d))).map(x=>`<article><img loading="lazy" src="${x.img}" alt="Logo: ${x.n}"><h3>${x.n}</h3><p class="q">${x.q}</p><p>${x.l}</p><p class="m">${x.t}</p><a href="https://instagram.com/${x.u}" target="_blank" rel="noopener">@${x.u}</a><p class="m"><small>Atualizado em 22/12/2026</small></p><button class="btn" data-cor="${x.n}">✏️ Sugerir correção</button></article>`).join('');
+[...$('f').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d))}
+[[-1,'Todas'],...[1,2,3,4,5,6,0].map(d=>[d,N[d]]),[7,'Sem dia fixo']].forEach(([d,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.d=d;b.onclick=()=>show(d);$('f').append(b)});
+show(-1);
+$('list').onclick=async e=>{const b=e.target.closest('[data-cor]');if(!b)return;try{await navigator.clipboard.writeText('Correção para '+b.dataset.cor+' no site Bahia Freestyle: ');toast('Mensagem copiada. Cole e complete para enviar.')}catch(x){toast('Não consegui copiar neste navegador',true)}};
