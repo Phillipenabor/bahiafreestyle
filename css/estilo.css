@@ -76,3 +76,12 @@ header .w{padding-bottom:84px}
 #luta,#res{grid-column:1/-1;justify-self:center}#luta{font:2rem 'Permanent Marker',cursive;background:#ffc800;color:#17131f;border:4px solid #17131f;box-shadow:6px 6px 0 #d81e26}#res{font:2rem Anton,Impact,sans-serif;text-align:center}
 .canto{transition:.25s}.canto.vez,.canto.venceu{transform:scale(1.05);outline-color:#ffc800;outline-width:8px}.canto.perdeu{filter:grayscale(1);opacity:.55}
 .sub header{min-height:200px}.sub header p{display:none}.sub h1{font-size:2rem}.sub .flag{width:90px}.sub header .w{padding-top:16px;padding-bottom:70px;flex-wrap:nowrap}#toast{width:max-content;max-width:90vw}
+
+.ic{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:5px;background:#d81e26;vertical-align:middle;margin:0 .15em}.ic svg{width:1.1em;height:1.1em;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav .ic{background:none;margin-right:8px}nav a[aria-current] .ic{background:#17131f}
+.dia{background:var(--card);border:2px solid var(--fg);border-top:8px solid #d81e26;box-shadow:6px 6px 0 var(--fg);border-radius:6px;padding:20px;margin:16px 0}
+.selo{display:inline-block;background:#ffc800;color:#17131f;font-weight:800;padding:2px 10px;margin:0}.dia h4{font:1.4rem Anton,Impact,sans-serif;margin:18px 0 0}
+.dia blockquote{margin:0;padding:12px 16px;background:#12348c;color:#fff;font:1.15rem 'Permanent Marker',cursive;border-radius:4px}
+.prov{font:clamp(1.6rem,5vw,2.4rem)/1.3 Anton,Impact,sans-serif}
+.tag{display:inline-block;border:2px solid var(--fg);background:var(--card);box-shadow:3px 3px 0 #d81e26;border-radius:4px;padding:6px 14px;margin:6px 8px 6px 0;font-weight:600}
+.gerar{display:block;width:100%;max-width:420px;margin:16px auto;font:3rem 'Permanent Marker',cursive;background:#ffc800;color:#17131f;border:4px solid #17131f;box-shadow:8px 8px 0 #d81e26;border-radius:8px;cursor:pointer}
+#pp{font:clamp(2.4rem,11vw,5rem)/1.2 Anton,Impact,sans-serif;text-align:center;overflow-wrap:anywhere}#assoc{text-align:center;min-height:60px}#assoc.oculto{visibility:hidden}
