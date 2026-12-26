@@ -69,7 +69,7 @@ const DESAFIOS=[
 ['Analogia','Tu não aguenta um segundo round.','Responda com uma analogia.','Compare com algo que o público entende rápido.','Segundo round é a prorrogação do jogo / quem goleia no primeiro não precisa de novo'],
 ['Comparação','Ninguém vai lembrar de você.','Crie uma comparação.','Use “como” ou “igual” para criar imagem.','Eu fico igual refrão que não sai da memória / tu é como aviso que ninguém lê a história']];
 // palavra: associações
-const PALAVRAS=`labirinto: caminho,confusão,saída,enigma,minotauro,perdido,escolhas,armadilha,direção,obstáculo
+let PALAVRAS=`labirinto: caminho,confusão,saída,enigma,minotauro,perdido,escolhas,armadilha,direção,obstáculo
 revolução: liberdade,protesto,mudança,resistência,barricada,poder,povo,conflito,ideologia
 mar: maré,jangada,sal,pescador,horizonte,naufrágio,Iemanjá,farol,profundeza
 tambor: couro,terreiro,Olodum,batida,ancestral,pulso,Pelourinho,mão,chamado

@@ -1,7 +1,6 @@
-$('cel').onclick=()=>$('cnomes').value=M.map(m=>m.n).join('\n');
 let R,cfg;
 $('cgo').onclick=()=>{cfg={f:+$('cf').value,n:+$('cn').value,d:+$('cd').value,r:+$('cr').value,o:+$('co').value,t:$('ct').value};
-const l=mix($('cnomes').value.split('\n').map(x=>x.trim()).filter(Boolean)),q=cfg.f*cfg.n;
+const N0=$('cnomes').value.split('\n').map(x=>x.trim()).filter(Boolean),l=$('cm').value==='ordem'?N0:mix(N0),q=cfg.f*cfg.n;
 if(l.length<q){toast('Faltam nomes para essa chave',true);$('chv').innerHTML=`<p>Faltam nomes: essa chave precisa de ${q} e há ${l.length}.</p>`;return}
 toast('Chave sorteada!');R=[];fase(Array.from({length:cfg.n},(_,i)=>esc(l.slice(i*cfg.f,(i+1)*cfg.f).join(' + '))),true,l.slice(q))};
 function fase(times,sorteia,fora){const F={fora,livres:[],jogos:[]};R.push(F);
