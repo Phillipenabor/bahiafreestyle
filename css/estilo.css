@@ -93,3 +93,4 @@ fieldset{border:2px solid var(--fg);border-radius:6px;margin:14px 0}legend{font-
 #festa i{position:absolute;top:-12px;width:8px;height:12px;animation:cai 2.8s linear infinite}#festa .taca{font-size:6rem;animation:chega .8s cubic-bezier(.2,1.6,.4,1) both}
 #festa h2{animation:chega .6s .4s both}#festa p{font:2.4rem 'Permanent Marker',cursive;color:#ffc800;animation:chega .6s .7s both;overflow-wrap:anywhere}#festa button{color:#fff}
 @keyframes gira{to{transform:rotate(1turn)}}@keyframes cai{to{transform:translateY(105vh) rotate(2turn)}}@keyframes chega{from{opacity:0;transform:scale(.2) translateY(40px)}}
+a.tag{text-decoration:none;color:var(--fg)}

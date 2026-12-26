@@ -1,0 +1,6 @@
+// {batalha:'Batalha da Torre',ano:2026,edicao:'251',data:'19/12',campeao:'Nome',chave:'A x B; C x D'}
+const EDICOES=publicados('edicoes').map(e=>({...e,ano:+e.ano||2026}));
+const anos=[...new Set([2026,...EDICOES.map(e=>e.ano)])].sort((a,b)=>b-a);$('ano').innerHTML=anos.map(a=>`<option>${a}</option>`).join('');
+function mostra(){$('hist').innerHTML=B.map(b=>{const l=EDICOES.filter(e=>e.batalha===b.n&&e.ano==$('ano').value);return `<details><summary>${b.n} (${l.length})</summary>${l.map(e=>`<p><b>Edição ${e.edicao}</b> · ${e.data}<br>${e.chave}<br>Campeão: ${e.campeao}</p>`).join('')||'<p>Nenhuma edição registrada ainda.</p>'}</details>`}).join('')}
+$('ano').onchange=mostra;mostra();
+api('/rest/v1/avaliacoes?select=jurado_nome,edicao,confronto,resultado&order=id.desc&limit=50').then(l=>$('av').innerHTML=limpo(l).map(a=>`<details><summary>${a.edicao} · ${a.confronto}</summary><p>${a.resultado}<br>Jurado: ${a.jurado_nome}</p></details>`).join('')||'<p>Nenhuma avaliação postada.</p>').catch(()=>$('av').textContent='Sem conexão.');

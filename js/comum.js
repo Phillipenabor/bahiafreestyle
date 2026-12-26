@@ -12,3 +12,4 @@ function troca(raiz){const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT
 l.forEach(n=>{if(n.parentElement.closest('script,option,textarea'))return;const p=n.textContent.split(RE);if(p.length<2)return;
 const f=document.createDocumentFragment();p.forEach((t,i)=>{if(i%2){const s=document.createElement('span');s.className='ic';s.setAttribute('aria-hidden','true');s.innerHTML=`<svg viewBox="0 0 24 24"><path d="${ICONES[t]}"/></svg>`;f.append(s)}else f.append(t)});n.replaceWith(f)})}
 troca(document.body);new MutationObserver(m=>m.forEach(x=>troca(x.target))).observe(document.body,{childList:true,subtree:true});
+try{if(sessionStorage.getItem('bf-sessao'))document.querySelectorAll('nav a[href$="admin/index.html"]').forEach(a=>a.lastChild.textContent=' Minha área')}catch(e){}
