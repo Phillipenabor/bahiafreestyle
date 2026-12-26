@@ -1,0 +1,16 @@
+const SB='https://ddrbepoknzccaurzgknr.supabase.co',CHAVE_SB='sb_publishable_E01HImhItpEmnCizXr4tcg_Qdb_S9TT';
+async function api(caminho,{metodo='GET',corpo,token}={}){const h={apikey:CHAVE_SB,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+const r=await fetch(SB+caminho,{method:metodo,headers:h,body:corpo&&JSON.stringify(corpo)}),t=await r.text(),j=t?JSON.parse(t):null;
+if(!r.ok)throw new Error(j&&(j.message||j.msg||j.error_description)||'Erro '+r.status);return j}
+const limpo=v=>typeof v==='string'?v.replace(/</g,'‹').replace(/>/g,'›').replace(/["`]/g,'”'):Array.isArray(v)?v.map(limpo):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,limpo(x)])):v;
+const sessao=()=>{try{return JSON.parse(sessionStorage.getItem('bf-sessao'))}catch(e){return null}};
+// dados publicados: visitantes só leem. Usa a última cópia e busca a nova em seguida.
+let NUVEM=[];try{NUVEM=limpo(JSON.parse(localStorage.getItem('bf-nuvem'))||[])}catch(e){}
+const publicados=m=>NUVEM.filter(l=>l.modulo===m).map(l=>l.dados);
+(function(){const u=s=>String(s||'').replace('@','');
+const junta=(m,por)=>{const d=publicados(m);if(!d.length)return;const base=d.some(x=>x.base);por(d,base)};
+junta('mcs',(d,base)=>{if(base){NOMES.length=0}d.forEach(x=>{if(!x.n)return;if(!NOMES.includes(x.n))NOMES.push(x.n);if(x.u)INSTA[x.n]=u(x.u)})});
+junta('batalhas',(d,base)=>{if(base)B.length=0;d.forEach(x=>{const n={n:x.n||'',u:u(x.u),s:0,d:String(x.d??'').split(',').filter(v=>v!=='').map(Number),q:x.h&&x.d!==undefined&&x.d!==''?['domingo','segunda','terça','quarta','quinta','sexta','sábado'][+x.d].replace(/^./,c=>c.toUpperCase())+', '+x.h.replace(':','h').replace(/h00$/,'h'):x.q||'',l:[x.l,x.cidade].filter(Boolean).join(' · '),t:x.t||'',img:x.img?RAIZ+x.img:RAIZ+'icones/192.png'},i=B.findIndex(o=>o.n===n.n);i<0?B.push(n):B[i]=n})})})();
+const atualiza=()=>api('/rest/v1/content?select=modulo,dados&order=atualizado_em&limit=2000').then(l=>{const novo=JSON.stringify(l),velho=localStorage.getItem('bf-nuvem')||'[]';localStorage.setItem('bf-nuvem',novo);
+if(novo!==velho&&!document.querySelector('#painel,#rounds')&&!sessionStorage.getItem('bf-recarregou')){sessionStorage.setItem('bf-recarregou','1');location.reload()}else sessionStorage.removeItem('bf-recarregou')}).catch(()=>{});
+atualiza();
