@@ -1,0 +1,7 @@
+// mostra só fotos aprovadas e permite contestar
+(async()=>{try{const l=await api('/rest/v1/fotos?select=id,tipo,nome,caminho&status=eq.aprovada&limit=300');
+for(const f of l){const alvos=f.tipo==='batalha'?[...document.querySelectorAll('img')].filter(i=>i.alt==='Logo: '+f.nome||i.alt===f.nome):[...document.querySelectorAll('[data-foto]')].filter(e=>e.dataset.foto===f.tipo+'|'+f.nome.toLowerCase());
+if(!alvos.length)continue;const u=await urlFoto(f.caminho);alvos.forEach(a=>{let img=a;if(a.tagName!=='IMG'){img=a.querySelector('img')}img.src=u;img.hidden=false;
+const b=document.createElement('button');b.className='contesta';b.textContent='Contestar imagem';b.onclick=()=>contesta(f.id);(a.tagName==='IMG'?a.parentElement:a).append(b)})}}catch(e){}})();
+function contesta(id){const d=$('md');d.innerHTML=`<h3>Contestar imagem</h3><input id="cn" placeholder="Seu nome" maxlength="80"><input id="cc" placeholder="Contato (e-mail ou telefone)" maxlength="120"><textarea id="cm" rows="4" placeholder="Motivo" maxlength="800"></textarea><button class="btn" id="ce">Enviar</button> <form method="dialog"><button class="btn">Fechar</button></form>`;d.showModal();
+$('ce').onclick=async()=>{try{await api('/rest/v1/rpc/contestar',{metodo:'POST',corpo:{p_foto:id,p_nome:$('cn').value,p_contato:$('cc').value,p_motivo:$('cm').value}});d.close();toast('Contestação enviada')}catch(e){toast('Confira os campos e tente de novo',true)}}}
