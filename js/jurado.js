@@ -16,3 +16,14 @@ if(extra||Math.round(Math.abs(a-b)*1000)/1000>lim)return mostra(a,b,vence);
 $('res').innerHTML=`<p>Diferença de ${Math.abs(a-b).toLocaleString('pt-BR',{maximumFractionDigits:3})}. Realizar o 3º round?</p><button class="btn" id="sim">Sim</button> <button class="btn" id="nao">Não</button>`;
 $('sim').onclick=()=>{extra=true;$('rounds').insertAdjacentHTML('beforeend',bloco('3º (extra)',+$('nv').value));$('res').innerHTML=''};
 $('nao').onclick=()=>mostra(a,b,vence)};
+
+// inteiros em rounds e voltas; inteiro ou decimal nas notas e na diferença (0 a 4)
+document.addEventListener('input',e=>{const c=e.target,m=c.inputMode;if(m!=='numeric'&&m!=='decimal')return;
+let v=c.value.replace(m==='numeric'?/\D/g:/[^0-9.,]/g,'');if(m==='decimal'){const p=v.split(/[.,]/);if(p.length>1)v=p[0]+(v.match(/[.,]/)[0])+p.slice(1).join('');if(/^[.,]/.test(v))v='0'+v}
+if(c.id==='dif'&&num(v)>4)v=c.dataset.ok||'';c.value=c.dataset.ok=v});
+(async()=>{await renovar();const s=sessao();if(!s)return;try{const [p]=await api('/rest/v1/profiles?id=eq.'+s.user.id,{token:s.access_token});if(!p||!p.ativo||![p.role,...(p.cargos||[])].includes('jurado'))return;
+$('quem-julga').hidden=false;const pronto=()=>$('edi').value.trim()&&$('conf').value.trim();
+$('monta').addEventListener('click',e=>{if(!pronto()){e.stopImmediatePropagation();toast('Informe a edição e o confronto antes de começar',true)}},true);
+new MutationObserver(()=>{const h=$('res').querySelector('h3');if(!h||$('postar'))return;const b=document.createElement('button');b.id='postar';b.className='btn';b.textContent='Postar avaliação';$('res').append(b);
+b.onclick=async()=>{if(!pronto())return toast('Informe a edição e o confronto',true);if(!confirm('Depois de postar não dá para alterar. Postar?'))return;b.disabled=true;
+try{const t=[...$('res').querySelectorAll('p')].slice(0,2).map(e=>e.innerText.replace(/\n/g,' | ')).join(' | ')+' | '+h.textContent;await api('/rest/v1/rpc/postar_avaliacao',{metodo:'POST',token:s.access_token,corpo:{p_edicao:$('edi').value,p_confronto:$('conf').value,p_resultado:t.slice(0,400)}});toast('Avaliação postada')}catch(x){b.disabled=false;toast(x.message,true)}}}).observe($('res'),{childList:true})}catch(e){}})();

@@ -1,0 +1,5 @@
+const cid=b=>b.cidade||'Salvador';
+$('list').insertAdjacentHTML('beforebegin',`<label class="cid">Cidade<select id="cidade"><option value="">Todas</option>${[...new Set(B.map(cid))].sort().map(c=>`<option>${c}</option>`).join('')}</select></label>`);
+function filtra(){const c=$('cidade').value;[...$('list').querySelectorAll('article')].forEach(a=>{const b=B.find(x=>x.n===a.querySelector('h3').textContent);a.hidden=!!(c&&b&&cid(b)!==c);const p=b&&parada(b.n),el=a.querySelector('.rec');if(p&&!el)a.querySelector('h3').insertAdjacentHTML('afterend',`<p class="rec">${p}</p>`);else if(el&&!p)el.remove();else if(el&&el.textContent!==p)el.textContent=p})}
+$('cidade').onchange=filtra;new MutationObserver(filtra).observe($('list'),{childList:true});
+document.addEventListener('recesso',filtra);filtra();

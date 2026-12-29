@@ -1,0 +1,16 @@
+// monta a chave no mesmo desenho e grava "A x B; C x D; ..." e o campeão
+function montaChave(el){const limpa=t=>String(t||'').replace(/;/g,'').replace(/\s+x\s+/gi,' ').trim();
+const J=String(el.dataset.v||'').split(';').map(j=>j.split(/\s+x\s+/i).map(t=>t.trim())).filter(j=>j.length===2);
+let n=J.length&&!(J.length&(J.length+1))?J.length+1:8,nomes=Array(32).fill(''),ven={};
+if(J.length){J.slice(0,n/2).forEach((j,k)=>{nomes[2*k]=j[0];nomes[2*k+1]=j[1]});let i=0,r=0;for(let q=n/2;q>=1;q/=2,r++){J.slice(i,i+q).forEach((j,k)=>{const prox=J[i+q+(k>>1)],w=q===1?el.dataset.c:prox&&prox[k%2];if(w)ven[r+'-'+k]=j.indexOf(w)});i+=q}}
+el.innerHTML=`<label>Participantes<select>${[4,8,16,32].map(v=>`<option${v===n?' selected':''}>${v}</option>`).join('')}</select></label><p class="m">Digite os nomes e toque em ✅ no vencedor.</p><datalist id="dl">${NOMES.map(m=>`<option value="${m}">`).join('')}</datalist><div class="arvore"></div><input type="hidden" data-k="chave"><input type="hidden" data-k="campeao">`;
+const esc2=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function calc(){const fases=[];let atual=nomes.slice(0,n);for(let r=0;atual.length>1;r++){const jogos=[],prox=[];for(let k=0;k<atual.length/2;k++){const p=[atual[2*k],atual[2*k+1]];jogos.push(p);const w=ven[r+'-'+k];prox.push(w>=0&&p[0]&&p[1]?p[w]:'')}fases.push(jogos);atual=prox}return {fases,campeao:atual[0]}}
+function grava(){const c=calc();el.querySelector('[data-k=chave]').value=c.fases.flat().filter(p=>p[0]&&p[1]).map(p=>limpa(p[0])+' x '+limpa(p[1])).join('; ');el.querySelector('[data-k=campeao]').value=limpa(c.campeao);return c}
+function desenha(){const c=grava();el.querySelector('.arvore').innerHTML=c.fases.map((jogos,r)=>`<div class="fase"><h3>${jogos.length===1?'Final':jogos.length===2?'Semifinal':jogos.length===4?'Quartas':jogos.length===8?'Oitavas':'Primeira fase'}</h3><div class="lista">${jogos.map((p,k)=>`<div class="no${r?' entra-no':''} sai${jogos.length>1?k%2?' sobe':' desce':''}"><div class="jogo">${p.map((t,l)=>`<div class="vaga${ven[r+'-'+k]===l&&t?' win':''}">${r?`<span>${esc2(t||'a definir')}</span>`:`<input list="dl" maxlength="40" aria-label="Participante ${2*k+l+1}" data-i="${2*k+l}" value="${esc2(t)}" placeholder="Nome">`}<button type="button" aria-label="Venceu" data-w="${r}-${k}-${l}">✅</button></div>`).join('')}</div></div>`).join('')}</div></div>`).join('')+`<div class="fase"><h3>Campeão</h3><div class="lista"><div class="no entra-no"><div class="jogo campeao">${esc2(c.campeao||'?')}</div></div></div></div>`}
+el.querySelector('select').onchange=e=>{n=+e.target.value;ven={};desenha()};
+el.oninput=e=>{const i=e.target.dataset.i;if(i!==undefined){nomes[i]=e.target.value;grava()}};
+el.onchange=e=>{if(e.target.dataset.i!==undefined)desenha()};
+el.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const [r,k,l]=b.dataset.w.split('-').map(Number),p=calc().fases[r][k];if(!p[0]||!p[1])return toast('Preencha os dois lados antes',true);ven[r+'-'+k]=l;desenha()};
+desenha()}
+new MutationObserver(()=>document.querySelectorAll('.montador:empty').forEach(montaChave)).observe($('area'),{childList:true,subtree:true});
